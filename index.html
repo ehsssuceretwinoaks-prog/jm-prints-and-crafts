@@ -1,4 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#168f9d"><title>JM Prints and Crafts</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><style>body{margin:0;background:#f4f7f8;color:#26343b;font:16px system-ui,Arial;display:grid;min-height:100vh;place-items:center}.box{text-align:center;padding:24px}.logo{width:76px;height:76px;border-radius:50%;margin:auto auto 14px;display:block}small{color:#708087}</style></head>
-<body><div class="box"><img class="logo" src="./icon.svg" alt="JM Prints and Crafts"><h2>JM Prints and Crafts</h2><p>Loading your business application…</p><small>Please keep this page open.</small></div>
-<script>(async()=>{try{if(!('DecompressionStream' in window))throw new Error('Please use an updated Chrome, Edge, or Safari browser.');const response=await fetch('./app.bundle.b64',{cache:'no-store'});if(!response.ok)throw new Error('Application files could not be downloaded.');const encoded=(await response.text()).trim();const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const app=await new Response(stream).text();document.open();document.write(app);document.close();}catch(e){document.querySelector('.box').innerHTML='<h2>JM Prints and Crafts</h2><p>Unable to load the application.</p><small>'+String(e.message||e)+'</small>';}})();</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#168f9d">
+<title>JM Prints and Crafts</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+body{margin:0;background:#f4f7f8;color:#26343b;font:16px system-ui,Arial;display:grid;min-height:100vh;place-items:center}
+.box{text-align:center;padding:24px;max-width:520px}.logo{width:100px;height:100px;object-fit:contain;margin:0 auto 14px;display:block}
+small{color:#708087}#status{font-size:13px;color:#52636a}#error{color:#a43b50;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="box">
+<img class="logo" src="./icon.svg" alt="JM Prints and Crafts">
+<h2>JM Prints and Crafts</h2>
+<p id="status">Loading your business application…</p>
+<small>Please keep this page open.</small>
+</div>
+<script>
+(async()=>{
+ const status=document.getElementById('status');
+ try{
+  if(!('DecompressionStream' in window)) throw new Error('Please use an updated Chrome, Edge, or Safari browser.');
+  const paths=['./bundle.01.txt','./app.part02.b64','./app.part03.b64','./app.part04.b64','./app.part05.b64','./app.part06.b64','./app.part07.b64','./app.part08.b64','./app.part09.b64'];
+  status.textContent='Loading application files…';
+  const pieces=await Promise.all(paths.map(async path=>{
+   const response=await fetch(path,{cache:'no-store'});
+   if(!response.ok) throw new Error('Could not download '+path+' (HTTP '+response.status+').');
+   return (await response.text()).trim();
+  }));
+  const encoded=pieces.join('');
+  if(encoded.length!==25124) throw new Error('Application package is incomplete ('+encoded.length+' of 25124 characters). Please refresh once the files finish publishing.');
+  status.textContent='Preparing application…';
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const app=await new Response(stream).text();
+  if(!app.includes('JM Prints and Crafts')) throw new Error('The application package did not pass its integrity check.');
+  document.open();document.write(app);document.close();
+ }catch(error){
+  document.querySelector('.box').innerHTML='<h2>JM Prints and Crafts</h2><p>Unable to load the application.</p><small id="error"></small><p><a href="./?refresh='+Date.now()+'">Try loading again</a></p>';
+  document.getElementById('error').textContent=error?.message||String(error);
+ }
+})();
+</script>
+</body>
+</html>
