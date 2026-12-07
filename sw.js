@@ -1,6 +1,6 @@
-const CACHE='jmprints-ghpages-v2';
+const CACHE='jmprints-ghpages-v3';
 const CORE=[
- './','./index.html','./manifest.webmanifest','./icon.svg','./jm-logo.webp',
+ './','./index.html','./manifest.webmanifest','./icon.svg','./jm-logo.svg',
  './bundle.01.txt','./app.part02.b64','./app.part03.b64','./app.part04.b64',
  './app.part05.b64','./app.part06.b64','./app.part07.b64','./app.part08.b64','./app.part09.b64'
 ];
