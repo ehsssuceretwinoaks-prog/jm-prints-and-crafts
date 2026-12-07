@@ -39,7 +39,7 @@ small{color:#708087}#status{font-size:13px;color:#52636a}#error{color:#a43b50;wh
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   const app=await new Response(stream).text();
   if(!app.includes('JM Prints and Crafts')) throw new Error('The application package did not pass its integrity check.');
-  document.open();document.write(app);document.close();
+  if(!localStorage.getItem('jmLogo'))localStorage.setItem('jmLogo','./jm-logo.svg');document.open();document.write(app);document.close();
  }catch(error){
   document.querySelector('.box').innerHTML='<h2>JM Prints and Crafts</h2><p>Unable to load the application.</p><small id="error"></small><p><a href="./?refresh='+Date.now()+'">Try loading again</a></p>';
   document.getElementById('error').textContent=error?.message||String(error);
