@@ -39,13 +39,10 @@ small{color:#708087}#status{font-size:13px;color:#52636a}#error{color:#a43b50;wh
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   let app=await new Response(stream).text();
   if(!app.includes('JM Prints and Crafts')) throw new Error('The application package did not pass its integrity check.');
-  const signupOld="const {data,error}=await client.auth.signUp({email,password});if(error)throw error;if(data.session){";
-  const signupNew="const {data,error}=await client.auth.signUp({email,password});if(error)throw error;if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){authMessage('An account with this email already exists and is already registered. No new confirmation email is needed. Use Sign in instead. Your owner activation code is saved on this device.');return}if(data.session){";
-  const loginOld="const client=ensureSupabase(),email=val('authEmail').trim(),password=val('authPassword');if(!email||!password)";
-  const loginNew="const client=ensureSupabase(),email=val('authEmail').trim(),password=val('authPassword'),code=val('ownerCode').trim();if(code)localStorage.setItem('jmOwnerClaimCode',code);if(!email||!password)";
-  if(!app.includes(signupOld)||!app.includes(loginOld)) throw new Error('The authentication update could not find the expected application functions.');
-  app=app.replace(signupOld,signupNew).replace(loginOld,loginNew);
-  if(!localStorage.getItem('jmLogo'))localStorage.setItem('jmLogo','./jm-logo.svg');document.open();document.write(app);document.close();
+  if(!localStorage.getItem('jmLogo'))localStorage.setItem('jmLogo','./jm-logo.svg');
+  document.open();
+  document.write(app);
+  document.close();
  }catch(error){
   document.querySelector('.box').innerHTML='<h2>JM Prints and Crafts</h2><p>Unable to load the application.</p><small id="error"></small><p><a href="./?refresh='+Date.now()+'">Try loading again</a></p>';
   document.getElementById('error').textContent=error?.message||String(error);
